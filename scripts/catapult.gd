@@ -103,6 +103,11 @@ func load_ui_theme(theme_file: String) -> void:
 	if proto is Theme:
 		var new_theme: Theme = ts.make_scaled_theme(proto, Geom.scale)
 		self.theme = new_theme
+		
+		# Workaround: force min_size update on draw so SpinBox fields do not overlap the buttons
+		for node in Helpers.get_all_nodes_within(self):
+			if (node is SpinBox) and not (node.draw.is_connected(node.update_minimum_size)):
+				node.draw.connect(node.update_minimum_size, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 	else:
 		Status.post(tr("msg_theme_load_error") % theme_file, Enums.MSG_ERROR)
 		proto = ThemeDB.get_project_theme()
