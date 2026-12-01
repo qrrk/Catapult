@@ -1,0 +1,6 @@
+"keys","en"
+,
+"msg_game_launched","%s launched (%s)."
+"msg_game_launch_failed","Failed to start %s (%s)."
+"msg_game_exited","Game exited."
+"msg_game_exited_error","Game exited with an error (exit code: %s)."

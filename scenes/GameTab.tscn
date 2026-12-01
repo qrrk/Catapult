@@ -227,7 +227,6 @@ unique_name_in_owner = true
 script = ExtResource("game_launcher")
 
 [node name="PollTimer" type="Timer" parent="GameLauncher" unique_id=1928374651]
-wait_time = 3.0
 
 [connection signal="meta_clicked" from="ChannelSelectGroup/ChannelTitleBox/ChangelogLinkLabel" to="." method="_on_ChangelogLink_meta_clicked"]
 [connection signal="toggled" from="ChannelSelectGroup/ChannelSwitchesGroup/StableSwitch" to="." method="_on_RBtnStable_toggled"]
