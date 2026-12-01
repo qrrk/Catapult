@@ -4,3 +4,5 @@
 "msg_game_launch_failed","%s başlatılamadı (%s)."
 "msg_game_exited","Oyun kapatıldı."
 "msg_game_exited_error","Oyun bir hata ile sonlandı (çıkış kodu: %s)."
+"msg_game_killed","Oyun süreci sonlandırıldı."
+"msg_game_kill_failed","Oyun süreci sonlandırılamadı (hata kodu: %s)."

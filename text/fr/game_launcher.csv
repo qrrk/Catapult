@@ -4,3 +4,5 @@
 "msg_game_launch_failed","Impossible de lancer %s (%s)."
 "msg_game_exited","Le jeu s'est fermé."
 "msg_game_exited_error","Le jeu s'est terminé avec une erreur (code de sortie : %s)."
+"msg_game_killed","Processus du jeu arrêté."
+"msg_game_kill_failed","Impossible d'arrêter le processus du jeu (code d'erreur : %s)."

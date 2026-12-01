@@ -4,3 +4,5 @@
 "msg_game_launch_failed","Nepodařilo se spustit %s (%s)."
 "msg_game_exited","Hra byla ukončena."
 "msg_game_exited_error","Hra skončila s chybou (kód ukončení: %s)."
+"msg_game_killed","Proces hry byl ukončen."
+"msg_game_kill_failed","Nepodařilo se ukončit proces hry (kód chyby: %s)."
