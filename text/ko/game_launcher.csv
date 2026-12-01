@@ -1,0 +1,6 @@
+"keys","ko"
+,
+"msg_game_launched","%s 실행됨 (%s)."
+"msg_game_launch_failed","%s 실행에 실패했습니다 (%s)."
+"msg_game_exited","게임이 종료되었습니다."
+"msg_game_exited_error","오류로 인해 게임이 종료되었습니다 (종료 코드: %s)."

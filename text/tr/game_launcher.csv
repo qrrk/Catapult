@@ -1,0 +1,6 @@
+"keys","tr"
+,
+"msg_game_launched","%s başlatıldı (%s)."
+"msg_game_launch_failed","%s başlatılamadı (%s)."
+"msg_game_exited","Oyun kapatıldı."
+"msg_game_exited_error","Oyun bir hata ile sonlandı (çıkış kodu: %s)."

@@ -1,0 +1,6 @@
+"keys","ru"
+,
+"msg_game_launched","Игра %s запущена (%s)."
+"msg_game_launch_failed","Не удалось запустить %s (%s)."
+"msg_game_exited","Игра завершена."
+"msg_game_exited_error","Игра завершилась с ошибкой (код возврата: %s)."

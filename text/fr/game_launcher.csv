@@ -1,0 +1,6 @@
+"keys","fr"
+,
+"msg_game_launched","%s lancé (%s)."
+"msg_game_launch_failed","Impossible de lancer %s (%s)."
+"msg_game_exited","Le jeu s'est fermé."
+"msg_game_exited_error","Le jeu s'est terminé avec une erreur (code de sortie : %s)."
