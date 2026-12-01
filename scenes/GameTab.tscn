@@ -26,10 +26,10 @@ content_margin_bottom = 4.0
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_nlnc6"]
 
-[node name="GameArea" type="VBoxContainer" unique_id=290305386 node_paths=PackedStringArray("lock_on_fetch", "lock_on_release_ops")]
+[node name="GameArea" type="VBoxContainer" unique_id=290305386 node_paths=PackedStringArray("lock_on_fetch", "lock_for_long_tasks")]
 script = ExtResource("1_dpsjs")
 lock_on_fetch = [NodePath("ChannelSelectGroup/ChannelSwitchesGroup/StableSwitch"), NodePath("ChannelSelectGroup/ChannelSwitchesGroup/ExperimentalSwitch"), NodePath("ReleaseSelectGroup/ReleasesList"), NodePath("ReleaseSelectGroup/RefreshReleasesBtn"), NodePath("InstallReleaseBtn"), NodePath("UpdateCurrentSwitch")]
-lock_on_release_ops = [NodePath("ChannelSelectGroup/ChannelSwitchesGroup/StableSwitch"), NodePath("ChannelSelectGroup/ChannelSwitchesGroup/ExperimentalSwitch"), NodePath("ReleaseSelectGroup/ReleasesList"), NodePath("ReleaseSelectGroup/RefreshReleasesBtn"), NodePath("InstallReleaseBtn"), NodePath("UpdateCurrentSwitch"), NodePath("ActiveInstallGroup/LaunchGameBox/LaunchGameBtn"), NodePath("ActiveInstallGroup/LaunchGameBox/QuickLoadBtn"), NodePath("GameInstallsGroup/GameInstallsMgmtGroup/GameInstallsList"), NodePath("GameInstallsGroup/GameInstallsMgmtGroup/GameInstallActionsBox/MakeInstallActiveBtn"), NodePath("GameInstallsGroup/GameInstallsMgmtGroup/GameInstallActionsBox/DeleteGameInstallBtn")]
+lock_for_long_tasks = [NodePath("ChannelSelectGroup/ChannelSwitchesGroup/StableSwitch"), NodePath("ChannelSelectGroup/ChannelSwitchesGroup/ExperimentalSwitch"), NodePath("ReleaseSelectGroup/ReleasesList"), NodePath("ReleaseSelectGroup/RefreshReleasesBtn"), NodePath("InstallReleaseBtn"), NodePath("UpdateCurrentSwitch"), NodePath("ActiveInstallGroup/LaunchGameBox/LaunchGameBtn"), NodePath("ActiveInstallGroup/LaunchGameBox/QuickLoadBtn"), NodePath("GameInstallsGroup/GameInstallsMgmtGroup/GameInstallsList"), NodePath("GameInstallsGroup/GameInstallsMgmtGroup/GameInstallActionsBox/MakeInstallActiveBtn"), NodePath("GameInstallsGroup/GameInstallsMgmtGroup/GameInstallActionsBox/DeleteGameInstallBtn")]
 
 [node name="ChannelSelectGroup" type="VBoxContainer" parent="." unique_id=1174608383]
 layout_mode = 2
