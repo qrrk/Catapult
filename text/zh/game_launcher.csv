@@ -1,0 +1,6 @@
+"keys","zh"
+,
+"msg_game_launched","已启动 %s（%s）。"
+"msg_game_launch_failed","无法启动 %s（%s）。"
+"msg_game_exited","游戏已退出。"
+"msg_game_exited_error","游戏异常退出（退出代码：%s）。"
