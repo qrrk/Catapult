@@ -12,8 +12,8 @@ signal operation_finished
 
 ## Controls to lock while fetching release metadata from the network.
 @export var lock_on_fetch: Array[Control] = []
-## Controls to lock while installing, updating, or deleting a game release.
-@export var lock_on_release_ops: Array[Control] = []
+## Controls to lock while installing, updating, deleting a game release, or running the game.
+@export var lock_for_long_tasks: Array[Control] = []
 
 var _installs: Dictionary = {}
 var _fetching_releases: bool = false
@@ -193,20 +193,20 @@ func _on_Releases_done_fetching_releases() -> void:
 		_fetching_releases = false
 		ControlLock.unlock(lock_on_fetch)
 		operation_finished.emit()
-	if not ControlLock.is_any_locked(lock_on_release_ops):
+	if not ControlLock.is_any_locked(lock_for_long_tasks):
 		_update_channel_controls(Settings.read("game"))
 		reload_builds_list()
 
 
 func _on_ReleaseInstaller_operation_started() -> void:
 	
-	ControlLock.lock(lock_on_release_ops)
+	ControlLock.lock(lock_for_long_tasks)
 	operation_started.emit()
 
 
 func _on_ReleaseInstaller_operation_finished() -> void:
 	
-	ControlLock.unlock(lock_on_release_ops)
+	ControlLock.unlock(lock_for_long_tasks)
 	operation_finished.emit()
 	refresh_currently_installed()
 
@@ -288,14 +288,18 @@ func _on_GameLauncher_game_started() -> void:
 	%QuickLoadBtn.visible = false
 	%KillGameBtn.disabled = false
 	%KillGameBtn.visible = true
+	ControlLock.lock(lock_for_long_tasks)
+	operation_started.emit()
 
 
 func _on_GameLauncher_game_exited() -> void:
 	
+	ControlLock.unlock(lock_for_long_tasks)
+	operation_finished.emit()
 	%KillGameBtn.visible = false
 	%LaunchGameBtn.visible = true
 	%QuickLoadBtn.visible = true
-	%QuickLoadBtn.disabled = %LaunchGameBtn.disabled or not %GameLauncher.has_last_world()
+	refresh_currently_installed()
 
 
 func _on_InstallsList_item_selected(index: int) -> void:
