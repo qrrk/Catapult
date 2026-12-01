@@ -276,6 +276,28 @@ func _on_BtnResume_pressed() -> void:
 		get_tree().quit()
 
 
+func _on_BtnKill_pressed() -> void:
+	
+	if %GameLauncher.kill():
+		%KillGameBtn.disabled = true
+
+
+func _on_GameLauncher_game_started() -> void:
+	
+	%LaunchGameBtn.visible = false
+	%QuickLoadBtn.visible = false
+	%KillGameBtn.disabled = false
+	%KillGameBtn.visible = true
+
+
+func _on_GameLauncher_game_exited() -> void:
+	
+	%KillGameBtn.visible = false
+	%LaunchGameBtn.visible = true
+	%QuickLoadBtn.visible = true
+	%QuickLoadBtn.disabled = %LaunchGameBtn.disabled or not %GameLauncher.has_last_world()
+
+
 func _on_InstallsList_item_selected(index: int) -> void:
 	
 	var release_name: String = %GameInstallsList.get_item_text(index)

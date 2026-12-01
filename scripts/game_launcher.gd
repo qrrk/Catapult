@@ -4,7 +4,13 @@ extends Node
 ## and monitors the spawned game process until it exits.
 
 
+## Emitted after the game process has been spawned.
+signal game_started
+## Emitted after the monitored game process has exited.
+signal game_exited
+
 var _running_pid: int = -1
+var _killed: bool = false
 
 @onready var _poll_timer: Timer = $PollTimer
 
@@ -53,8 +59,25 @@ func launch(world: String = "") -> bool:
 		return false
 	
 	_running_pid = pid
+	_killed = false
 	_poll_timer.start()
 	Status.post(tr("msg_game_launched") % _get_active_game_info())
+	game_started.emit()
+	return true
+
+
+## Forcefully terminates the running game process, returning true if the kill request succeeded.
+func kill() -> bool:
+	if _running_pid == -1:
+		return false
+	if not OS.is_process_running(_running_pid):
+		_on_poll_timer_timeout()
+		return false
+	var err := OS.kill(_running_pid)
+	if err != OK:
+		Status.post(tr("msg_game_kill_failed") % err, Enums.MSG_ERROR)
+		return false
+	_killed = true
 	return true
 
 
@@ -73,7 +96,11 @@ func _on_poll_timer_timeout() -> void:
 	_running_pid = -1
 	_poll_timer.stop()
 	
-	if exit_code == 0:
+	if _killed:
+		Status.post(tr("msg_game_killed"))
+	elif exit_code == 0:
 		Status.post(tr("msg_game_exited"))
 	else:
 		Status.post(tr("msg_game_exited_error") % exit_code, Enums.MSG_WARN)
+	
+	game_exited.emit()

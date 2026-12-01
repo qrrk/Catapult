@@ -4,3 +4,5 @@
 "msg_game_launch_failed","Failed to start %s (%s)."
 "msg_game_exited","Game exited."
 "msg_game_exited_error","Game exited with an error (exit code: %s)."
+"msg_game_killed","Game process terminated."
+"msg_game_kill_failed","Failed to terminate the game process (error code: %s)."

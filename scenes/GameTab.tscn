@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://brhwrcsh73jvf" path="res://icons/tex_folder_user.tres" id="6_xdphx"]
 [ext_resource type="Texture2D" uid="uid://b0jpa8dfc0a24" path="res://icons/buttons/tex_play.tres" id="7_5nfln"]
 [ext_resource type="Texture2D" uid="uid://hewqi4dmaa7g" path="res://icons/buttons/tex_resume.tres" id="8_cgdid"]
+[ext_resource type="Texture2D" path="res://icons/buttons/tex_kill.tres" id="tex_kill"]
 [ext_resource type="Script" uid="uid://bcxy21m818jf1" path="res://scripts/item_list.gd" id="9_1cj8f"]
 [ext_resource type="Texture2D" uid="uid://b8dk0p0gt16n2" path="res://icons/buttons/tex_activate.tres" id="10_tf220"]
 [ext_resource type="Texture2D" uid="uid://dcr7g2lehmtk5" path="res://icons/buttons/tex_delete.tres" id="11_pnvt3"]
@@ -158,6 +159,15 @@ tooltip_text = "tooltip_resume"
 text = "btn_resume"
 icon = ExtResource("8_cgdid")
 
+[node name="KillGameBtn" type="Button" parent="ActiveInstallGroup/LaunchGameBox" unique_id=1428571429]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "tooltip_kill"
+text = "btn_kill"
+icon = ExtResource("tex_kill")
+
 [node name="GameInstallsGroup" type="VBoxContainer" parent="." unique_id=1679105239]
 unique_name_in_owner = true
 layout_mode = 2
@@ -238,6 +248,7 @@ script = ExtResource("game_launcher")
 [connection signal="pressed" from="ActiveInstallGroup/ActiveInstallNameBox/UserDirBtn" to="." method="_on_UserDir_pressed"]
 [connection signal="pressed" from="ActiveInstallGroup/LaunchGameBox/LaunchGameBtn" to="." method="_on_BtnPlay_pressed"]
 [connection signal="pressed" from="ActiveInstallGroup/LaunchGameBox/QuickLoadBtn" to="." method="_on_BtnResume_pressed"]
+[connection signal="pressed" from="ActiveInstallGroup/LaunchGameBox/KillGameBtn" to="." method="_on_BtnKill_pressed"]
 [connection signal="item_activated" from="GameInstallsGroup/GameInstallsMgmtGroup/GameInstallsList" to="." method="_on_InstallsList_item_activated"]
 [connection signal="item_selected" from="GameInstallsGroup/GameInstallsMgmtGroup/GameInstallsList" to="." method="_on_InstallsList_item_selected"]
 [connection signal="pressed" from="GameInstallsGroup/GameInstallsMgmtGroup/GameInstallActionsBox/MakeInstallActiveBtn" to="." method="_on_btnMakeActive_pressed"]
@@ -246,4 +257,6 @@ script = ExtResource("game_launcher")
 [connection signal="started_fetching_releases" from="ReleaseManager" to="." method="_on_Releases_started_fetching_releases"]
 [connection signal="operation_finished" from="ReleaseInstaller" to="." method="_on_ReleaseInstaller_operation_finished"]
 [connection signal="operation_started" from="ReleaseInstaller" to="." method="_on_ReleaseInstaller_operation_started"]
+[connection signal="game_exited" from="GameLauncher" to="." method="_on_GameLauncher_game_exited"]
+[connection signal="game_started" from="GameLauncher" to="." method="_on_GameLauncher_game_started"]
 [connection signal="timeout" from="GameLauncher/PollTimer" to="GameLauncher" method="_on_poll_timer_timeout"]
