@@ -1,10 +1,10 @@
 class_name GameLauncher
 extends Node
 ## Launches the active Cataclysm installation (new game or resume last world)
-## and polls spawned game processes until they exit.
+## and monitors the spawned game process until it exits.
 
 
-var _running_pids: Array[int] = []
+var _running_pid: int = -1
 
 @onready var _poll_timer: Timer = $PollTimer
 
@@ -37,31 +37,43 @@ func launch(world: String = "") -> bool:
 		"Windows":
 			var matches := FS.list_dir(Paths.game_dir, false, "(?i).*cataclysm.*\\.exe$")
 			Status.post(str(matches), Enums.MSG_DEBUG)
-			if matches.is_empty():
-				return false
-			exe_path = Paths.game_dir.path_join(matches[0])
-			params.append_array(["--basepath", Paths.game_dir + "/"])
+			if not matches.is_empty():
+				exe_path = Paths.game_dir.path_join(matches[0])
+				params.append_array(["--basepath", Paths.game_dir + "/"])
 		_:
 			return false
 	
-	var pid := OS.create_process(exe_path, params, false)
+	var pid := -1
+	if not exe_path.is_empty() and FileAccess.file_exists(exe_path):
+		pid = OS.create_process(exe_path, params, false)
+	
 	if pid == -1:
+		Status.post(tr("msg_game_launch_failed") % _get_active_game_info(), Enums.MSG_ERROR)
+		Status.post("Executable: %s | Args: %s" % [exe_path if not exe_path.is_empty() else "(not found)", params], Enums.MSG_DEBUG)
 		return false
-	_track_pid(pid)
+	
+	_running_pid = pid
+	_poll_timer.start()
+	Status.post(tr("msg_game_launched") % _get_active_game_info())
 	return true
 
 
-func _track_pid(pid: int) -> void:
-	_running_pids.append(pid)
-	if _poll_timer.is_stopped():
-		_poll_timer.start()
+func _get_active_game_info() -> Array[String]:
+	var game := Settings.read("game") as String
+	var game_title := GameRegistry.get_title(game)
+	var active_install := Settings.read("active_install_" + game) as String
+	return [game_title, active_install]
 
 
 func _on_poll_timer_timeout() -> void:
-	var still_running: Array[int] = []
-	for pid in _running_pids:
-		if OS.is_process_running(pid):
-			still_running.append(pid)
-	_running_pids = still_running
-	if _running_pids.is_empty():
-		_poll_timer.stop()
+	if OS.is_process_running(_running_pid):
+		return
+	
+	var exit_code := OS.get_process_exit_code(_running_pid)
+	_running_pid = -1
+	_poll_timer.stop()
+	
+	if exit_code == 0:
+		Status.post(tr("msg_game_exited"))
+	else:
+		Status.post(tr("msg_game_exited_error") % exit_code, Enums.MSG_WARN)
