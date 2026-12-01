@@ -4,3 +4,5 @@
 "msg_game_launch_failed","Не удалось запустить %s (%s)."
 "msg_game_exited","Игра завершена."
 "msg_game_exited_error","Игра завершилась с ошибкой (код возврата: %s)."
+"msg_game_killed","Процесс игры завершён."
+"msg_game_kill_failed","Не удалось завершить процесс игры (код ошибки: %s)."

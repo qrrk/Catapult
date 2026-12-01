@@ -4,3 +4,5 @@
 "msg_game_launch_failed","Nie udało się uruchomić %s (%s)."
 "msg_game_exited","Gra została zamknięta."
 "msg_game_exited_error","Gra zakończyła się błędem (kod wyjścia: %s)."
+"msg_game_killed","Proces gry został zakończony."
+"msg_game_kill_failed","Nie udało się zakończyć procesu gry (kod błędu: %s)."
