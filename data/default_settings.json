@@ -31,6 +31,7 @@
 	"proxy_option": "off",
 	"proxy_host": "",
 	"proxy_port": 0,
+	"show_extra_game_forks": false,
 	"debug_mode": false,
 	"check_external_stable_release_source": true,
 	"external_stable_release_source": "https://raw.githubusercontent.com/qrrk/Catapult/master/data/stable_releases.json"

@@ -43,7 +43,10 @@ func _ready() -> void:
 	%KeepDownloadCacheSwitch.button_pressed = Settings.read("keep_cache")
 	%IgnoreDownloadCacheSwitch.button_pressed = Settings.read("ignore_cache")
 	%CheckExternalStablesSwitch.button_pressed = Settings.read("check_external_stable_release_source")
+	%ShowExtraForksSwitch.button_pressed = Settings.read("show_extra_game_forks")
+	%ShowExtraForksSwitch.disabled = GameRegistry.is_extra(Settings.read("game"))
 	%DebugModeSwitch.button_pressed = Settings.read("debug_mode")
+	Settings.setting_changed.connect(_on_setting_changed)
 	%NumReleasesField.value = Settings.read("num_releases_to_request") as int
 	%NumPrsField.value = Settings.read("num_prs_to_request") as int
 	
@@ -128,6 +131,20 @@ func _on_IgnoreCache_toggled(button_pressed: bool) -> void:
 func _on_CheckExternalStables_toggled(button_pressed: bool) -> void:
 	
 	Settings.store("check_external_stable_release_source", button_pressed)
+
+func _on_setting_changed(key: String, value: Variant) -> void:
+	
+	match key:
+		"show_extra_game_forks":
+			%ShowExtraForksSwitch.set_pressed_no_signal(value as bool)
+		"game":
+			%ShowExtraForksSwitch.disabled = GameRegistry.is_extra(value as String)
+
+
+func _on_ShowExtraForks_toggled(button_pressed: bool) -> void:
+	
+	Settings.store("show_extra_game_forks", button_pressed)
+
 
 func _on_ShowDebug_toggled(button_pressed: bool) -> void:
 	

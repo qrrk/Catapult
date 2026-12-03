@@ -46,4 +46,6 @@
 "lbl_section_releases","Versões e Instalações"
 "lbl_section_mods","Mods"
 "lbl_section_network","Rede e Cache"
-"lbl_section_advanced","Avançado"
+"lbl_section_other","Outros"
+"cbtn_show_extra_game_forks","Mostrar forks extras de jogos"
+"tooltip_show_extra_game_forks","Mostra alguns forks adicionais de Cataclysm na lista de jogos\nque são menos conhecidos ou inativos e ficam ocultos por padrão."
