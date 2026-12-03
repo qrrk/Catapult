@@ -15,18 +15,24 @@ var _killed: bool = false
 @onready var _poll_timer: Timer = $PollTimer
 
 
-## Returns true if lastworld.json exists in the active game's config directory.
-func has_last_world() -> bool:
-	return FileAccess.file_exists(Paths.config.path_join("lastworld.json"))
-
-
-## Reads lastworld.json and launches directly into the last played world, returning true if started.
-func resume_last_world() -> bool:
-	var lastworld: String = Paths.config.path_join("lastworld.json")
+## Returns the name of the last played world if lastworld.json is valid and the world directory
+## still exists in the save directory, or an empty string otherwise.
+func get_last_world() -> String:
+	var lastworld := Paths.config.path_join("lastworld.json")
+	if not FileAccess.file_exists(lastworld):
+		return ""
 	var info: Variant = Helpers.load_json_file(lastworld)
-	if info is Dictionary and info.get("world_name") is String:
-		return launch(info["world_name"] as String)
-	return false
+	if not (info is Dictionary):
+		return ""
+	var raw_name: Variant = info.get("world_name")
+	if not (raw_name is String):
+		return ""
+	var world_name := raw_name as String
+	if world_name.is_empty():
+		return ""
+	if not DirAccess.dir_exists_absolute(Paths.savegames.path_join(world_name)):
+		return ""
+	return world_name
 
 
 ## Spawns the active game executable with [code]--userdir[/code] (and optional [code]--world[/code]),
