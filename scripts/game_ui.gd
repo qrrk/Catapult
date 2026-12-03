@@ -32,7 +32,8 @@ func setup() -> void:
 	%UpdateCurrentSwitch.button_pressed = Settings.read("update_current_when_installing")
 	apply_game_choice()
 	refresh_currently_installed()
-	%QuickLoadBtn.grab_focus()
+	if not %QuickLoadBtn.disabled:
+		%QuickLoadBtn.grab_focus()
 
 
 ## Updates localized rich-text labels inside the Game tab.
@@ -86,7 +87,7 @@ func refresh_currently_installed() -> void:
 	if has_installs:
 		%ActiveInstallNameLabel.text = active_name
 		%LaunchGameBtn.disabled = false
-		%QuickLoadBtn.disabled = not %GameLauncher.has_last_world()
+		%QuickLoadBtn.disabled = %GameLauncher.get_last_world().is_empty()
 		%GameDirBtn.visible = true
 		%UserDirBtn.visible = true
 	else:
@@ -95,6 +96,9 @@ func refresh_currently_installed() -> void:
 		%QuickLoadBtn.disabled = true
 		%GameDirBtn.visible = false
 		%UserDirBtn.visible = false
+	
+	if %QuickLoadBtn.disabled and %QuickLoadBtn.has_focus():
+		%QuickLoadBtn.release_focus()
 	
 	if not _fetching_releases:
 		_update_install_controls()
@@ -272,7 +276,13 @@ func _on_BtnPlay_pressed() -> void:
 
 func _on_BtnResume_pressed() -> void:
 	
-	if %GameLauncher.resume_last_world() and not Settings.read("keep_open_after_starting_game"):
+	var world_name: String = %GameLauncher.get_last_world()
+	if world_name.is_empty():
+		%QuickLoadBtn.disabled = true
+		if %QuickLoadBtn.has_focus():
+			%QuickLoadBtn.release_focus()
+		return
+	if %GameLauncher.launch(world_name) and not Settings.read("keep_open_after_starting_game"):
 		get_tree().quit()
 
 
