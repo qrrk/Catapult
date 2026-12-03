@@ -50,4 +50,6 @@
 "lbl_section_releases","Релизы и установки"
 "lbl_section_mods","Моды"
 "lbl_section_network","Сеть и кэш"
-"lbl_section_advanced","Дополнительно"
+"lbl_section_other","Прочее"
+"cbtn_show_extra_game_forks","Показывать дополнительные форки игры"
+"tooltip_show_extra_game_forks","Показывать в списке игр дополнительные форки Cataclysm,\nкоторые менее известны или неактивны и скрыты по умолчанию."

@@ -1,6 +1,7 @@
 "keys","en"
 ,
 "lbl_licenses","[color=#3b93f7][url]View opensource licenses[/url][/color]"
+"cbtn_show_extra_game_forks","Show extra game forks"
 "cbtn_debug_mode","Debug mode"
 "cbtn_enable_scale","Enable  "
 "cbtn_install_archived_mods","Include archived mods when installing Kenan Modpack"
@@ -29,7 +30,8 @@
 "lbl_section_releases","Releases & Installs"
 "lbl_section_mods","Mods"
 "lbl_section_network","Network & Cache"
-"lbl_section_advanced","Advanced"
+"lbl_section_other","Other"
+"tooltip_show_extra_game_forks","Show some additional Cataclysm forks in the games list\nthat are lesser known or inactive and have been hidden by default."
 "tooltip_debug_mode","Shows the Debug tab with some testing functions\nand enables debug messages in the status\npane (useful for troubleshooting)."
 "tooltip_install_archived_mods","When installing Kenan Modpack, also include *archived* mods.\nThese mods are no longer maintained by Kenan and may be outdated."
 "tooltip_keep_launcher_open","If turned off, the launcher will close after clicking Play or Resume.\nNote that if the game fails to start for any reason, the launcher\nwill still close."

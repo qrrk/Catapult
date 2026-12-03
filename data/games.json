@@ -12,21 +12,23 @@
 		"fetch_msg_key": "msg_fetching_releases_bn"
 	},
 	{
+		"id": "tlg",
+		"title": "Cataclysm: The Last Generation",
+		"desc_key": "desc_tlg",
+		"fetch_msg_key": "msg_fetching_releases_tlg"
+	},
+	{
 		"id": "eod",
 		"title": "Cataclysm: Era of Decay",
 		"desc_key": "desc_eod",
-		"fetch_msg_key": "msg_fetching_releases_eod"
+		"fetch_msg_key": "msg_fetching_releases_eod",
+		"is_extra": true
 	},
 	{
 		"id": "tish",
 		"title": "Cataclysm: There Is Still Hope",
 		"desc_key": "desc_tish",
-		"fetch_msg_key": "msg_fetching_releases_tish"
-	},
-	{
-		"id": "tlg",
-		"title": "Cataclysm: The Last Generation",
-		"desc_key": "desc_tlg",
-		"fetch_msg_key": "msg_fetching_releases_tlg"
+		"fetch_msg_key": "msg_fetching_releases_tish",
+		"is_extra": true
 	}
 ]

@@ -51,6 +51,8 @@ func _on_setting_changed(key: String, value: Variant) -> void:
 			load_ui_theme(value as String)
 		"show_game_desc":
 			%GameInfoBox.visible = value as bool
+		"show_extra_game_forks":
+			_populate_games_list()
 		"debug_mode":
 			_set_debug_tab_visible(value as bool)
 
@@ -116,19 +118,29 @@ func load_ui_theme(theme_file: String) -> void:
 
 func _setup_ui() -> void:
 	
-	%GamesList.clear()
-	for game in GameRegistry.get_games():
-		%GamesList.add_item(game["title"])
+	var current_game: String = Settings.read("game")
+	if GameRegistry.is_extra(current_game) and not Settings.read("show_extra_game_forks"):
+		Settings.store("show_extra_game_forks", true)
+	
+	_populate_games_list()
 	
 	%GameInfoBox.visible = Settings.read("show_game_desc")
 	_set_debug_tab_visible(Settings.read("debug_mode"))
 	
-	var current_game: String = Settings.read("game")
-	var game_idx := GameRegistry.index_of(current_game)
-	if game_idx >= 0:
-		%GamesList.select(game_idx)
-	
 	%GameArea.setup()
+
+
+func _populate_games_list() -> void:
+	
+	var include_extras: bool = Settings.read("show_extra_game_forks")
+	var current_game: String = Settings.read("game")
+	%GamesList.clear()
+	for game in GameRegistry.get_games(include_extras):
+		var idx: int = %GamesList.item_count
+		%GamesList.add_item(game["title"])
+		%GamesList.set_item_metadata(idx, game["id"])
+		if game["id"] == current_game:
+			%GamesList.select(idx)
 
 
 func _on_ui_scale_changed(new_scale: float) -> void:
@@ -153,7 +165,8 @@ func _on_tab_unavailable() -> void:
 
 func _on_GamesList_item_selected(index: int) -> void:
 	
-	var game := GameRegistry.get_by_index(index)
+	var game_id: String = %GamesList.get_item_metadata(index)
+	var game := GameRegistry.get_game(game_id)
 	if game.is_empty():
 		return
 	Settings.store("game", game["id"])
