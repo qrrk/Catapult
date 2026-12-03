@@ -340,16 +340,22 @@ virtual_keyboard_type = 2
 [node name="HSeparator4" type="HSeparator" parent="SettingsScrollArea/SettingsListGroup" unique_id=1159008309]
 layout_mode = 2
 
-[node name="AdvancedGroup" type="VBoxContainer" parent="SettingsScrollArea/SettingsListGroup" unique_id=1437055437]
+[node name="OtherGroup" type="VBoxContainer" parent="SettingsScrollArea/SettingsListGroup" unique_id=1437055437]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="AdvancedHeaderLabel" type="Label" parent="SettingsScrollArea/SettingsListGroup/AdvancedGroup" unique_id=2092781955]
+[node name="OtherHeaderLabel" type="Label" parent="SettingsScrollArea/SettingsListGroup/OtherGroup" unique_id=2092781955]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("18_bold")
-text = "lbl_section_advanced"
+text = "lbl_section_other"
 
-[node name="DebugModeSwitch" type="CheckButton" parent="SettingsScrollArea/SettingsListGroup/AdvancedGroup" unique_id=895117598]
+[node name="ShowExtraForksSwitch" type="CheckButton" parent="SettingsScrollArea/SettingsListGroup/OtherGroup" unique_id=1482936105]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "tooltip_show_extra_game_forks"
+text = "cbtn_show_extra_game_forks"
+
+[node name="DebugModeSwitch" type="CheckButton" parent="SettingsScrollArea/SettingsListGroup/OtherGroup" unique_id=895117598]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "tooltip_debug_mode"
@@ -376,4 +382,5 @@ text = "cbtn_debug_mode"
 [connection signal="item_selected" from="SettingsScrollArea/SettingsListGroup/NetworkGroup/ProxySettingsBox/ProxyOptionList" to="." method="_on_obtnProxyOption_item_selected"]
 [connection signal="text_changed" from="SettingsScrollArea/SettingsListGroup/NetworkGroup/ProxySettingsBox/ProxyHostField" to="." method="_on_leProxyHost_text_changed"]
 [connection signal="text_changed" from="SettingsScrollArea/SettingsListGroup/NetworkGroup/ProxySettingsBox/ProxyPortField" to="." method="_on_leProxyPort_text_changed"]
-[connection signal="toggled" from="SettingsScrollArea/SettingsListGroup/AdvancedGroup/DebugModeSwitch" to="." method="_on_ShowDebug_toggled"]
+[connection signal="toggled" from="SettingsScrollArea/SettingsListGroup/OtherGroup/ShowExtraForksSwitch" to="." method="_on_ShowExtraForks_toggled"]
+[connection signal="toggled" from="SettingsScrollArea/SettingsListGroup/OtherGroup/DebugModeSwitch" to="." method="_on_ShowDebug_toggled"]

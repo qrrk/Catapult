@@ -30,10 +30,21 @@ static func _ensure_loaded() -> void:
 			_games.append(entry)
 
 
-## Returns all game definition dictionaries in display order.
-static func get_games() -> Array[Dictionary]:
+## Returns game definition dictionaries in display order, optionally excluding extra forks.
+static func get_games(include_extras: bool = true) -> Array[Dictionary]:
 	_ensure_loaded()
-	return _games
+	if include_extras:
+		return _games
+	var visible: Array[Dictionary] = []
+	for game in _games:
+		if not (game.get("is_extra", false) as bool):
+			visible.append(game)
+	return visible
+
+
+## Returns true if the given game ID is marked as an extra fork.
+static func is_extra(game_id: String) -> bool:
+	return get_game(game_id).get("is_extra", false) as bool
 
 
 ## Returns the ordered list of all supported game IDs (e.g. "dda", "bn").
@@ -56,14 +67,6 @@ static func get_game(game_id: String) -> Dictionary:
 	for game in _games:
 		if game["id"] == game_id:
 			return game
-	return {}
-
-
-## Returns the metadata dictionary at the given dropdown index, or an empty dictionary if out of bounds.
-static func get_by_index(index: int) -> Dictionary:
-	_ensure_loaded()
-	if index >= 0 and index < _games.size():
-		return _games[index]
 	return {}
 
 

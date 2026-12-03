@@ -50,4 +50,6 @@ tooltip_updating_to_same_build,선택한 릴리스가 현재 설치된 것과 �
 "lbl_section_releases","릴리스 및 설치"
 "lbl_section_mods","모드"
 "lbl_section_network","네트워크 및 캐시"
-"lbl_section_advanced","고급"
+"lbl_section_other","기타"
+"cbtn_show_extra_game_forks","추가 게임 포크 표시"
+"tooltip_show_extra_game_forks","덜 알려졌거나 비활성 상태여서 기본적으로 숨겨져 있는\n추가 Cataclysm 포크를 게임 목록에 표시합니다."
