@@ -133,6 +133,11 @@
 	"bn-stable": {
 		"linux": [
 			{
+				"name": "0.14.0",
+				"url": "https://github.com/cataclysmbn/Cataclysm-BN/releases/download/v0.14.0/cbn-linux-tiles-x64-v0.14.0.tar.gz",
+				"filename": "cbn-linux-tiles-x64-v0.14.0.tar.gz"
+			},
+			{
 				"name": "0.13.0",
 				"url": "https://github.com/cataclysmbn/Cataclysm-BN/releases/download/v0.13.0/cbn-linux-tiles-x64-v0.13.0.tar.gz",
 				"filename": "cbn-linux-tiles-x64-v0.13.0.tar.gz"
@@ -224,6 +229,11 @@
 			}
 		],
 		"win": [
+			{
+				"name": "0.14.0",
+				"url": "https://github.com/cataclysmbn/Cataclysm-BN/releases/download/v0.14.0/cbn-windows-tiles-x64-msvc-v0.14.0.zip",
+				"filename": "cbn-windows-tiles-x64-msvc-v0.14.0.zip"
+			},
 			{
 				"name": "0.13.0",
 				"url": "https://github.com/cataclysmbn/Cataclysm-BN/releases/download/v0.13.0/cbn-windows-tiles-x64-msvc-v0.13.0.zip",
